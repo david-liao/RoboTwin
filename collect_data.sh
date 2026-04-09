@@ -7,6 +7,7 @@ gpu_id=${3}
 ./script/.update_path.sh > /dev/null 2>&1
 
 export CUDA_VISIBLE_DEVICES=${gpu_id}
+export VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json
 
 PYTHONWARNINGS=ignore::UserWarning \
 python script/collect_data.py $task_name $task_config
