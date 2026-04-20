@@ -3,6 +3,7 @@
 render_freq: 0
 episode_num: 50
 use_seed: false
+start_seed: 0     # seed offset: begin searching from this seed (useful for creating disjoint datasets)
 save_freq: 15
 embodiment: [aloha-agilex]
 language_num: 100

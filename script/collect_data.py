@@ -104,7 +104,8 @@ def main(task_name=None, task_config=None):
 
 
 def run(TASK_ENV, args):
-    epid, suc_num, fail_num, seed_list = 0, 0, 0, []
+    start_seed = args.get("start_seed", 0)
+    epid, suc_num, fail_num, seed_list = start_seed, 0, 0, []
 
     print(f"Task Name: \033[34m{args['task_name']}\033[0m")
 
@@ -121,8 +122,10 @@ def run(TASK_ENV, args):
                 if len(seed_list) != 0:
                     seed_list = [int(i) for i in seed_list]
                     suc_num = len(seed_list)
-                    epid = max(seed_list) + 1
+                    epid = max(max(seed_list) + 1, start_seed)
             print(f"Exist seed file, Start from: {epid} / {suc_num}")
+        elif start_seed != 0:
+            print(f"\033[96mStart seed offset: {start_seed}\033[0m")
 
         while suc_num < args["episode_num"]:
             try:
